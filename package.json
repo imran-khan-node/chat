@@ -1,0 +1,52 @@
+{
+   "name": "chat",
+   "version": "0.0.1",
+   "description": "Real-time chat application with Layered Architecture, Express, MySQL, and Socket.IO.",
+   "type": "commonjs",
+   "devDependencies": {
+      "@types/amqplib": "^0.10.8",
+      "@types/bcryptjs": "^2.4.6",
+      "@types/cors": "^2.8.19",
+      "@types/express": "^5.0.6",
+      "@types/jsonwebtoken": "^9.0.10",
+      "@types/multer": "^2.3.0",
+      "@types/node": "^20",
+      "@types/uuid": "^10.0.0",
+      "ts-node": "^10.9.2",
+      "typescript": "^5.9.3"
+   },
+   "dependencies": {
+      "amqplib": "^2.4.4",
+      "bcryptjs": "^3.0.3",
+      "class-transformer": "^0.5.1",
+      "class-validator": "^0.14.4",
+      "cors": "^2.8.6",
+      "dotenv": "^18.0.10",
+      "express": "^5.3.0",
+      "express-rate-limit": "^8.7.5",
+      "helmet": "^8.3.0",
+      "ioredis": "^6.2.0",
+      "jsonwebtoken": "^9.0.3",
+      "multer": "^2.5.0",
+      "mysql2": "~3.22.6",
+      "reflect-metadata": "^0.2.2",
+      "routing-controllers": "^0.11.3",
+      "socket.io": "^4.8.4",
+      "typedi": "^0.10.0",
+      "typeorm": "^1.1.4",
+      "uuid": "^14.0.3",
+      "winston": "^3.19.0",
+      "zod": "^4.6.7"
+   },
+   "scripts": {
+      "build": "tsc",
+      "typecheck": "tsc --noEmit",
+      "start": "node build/server.js",
+      "dev": "ts-node src/server.ts",
+      "migrate:up": "typeorm-ts-node-commonjs migration:run -d src/database/data-source.ts",
+      "migrate:down": "typeorm-ts-node-commonjs migration:revert -d src/database/data-source.ts",
+      "migrate:status": "typeorm-ts-node-commonjs migration:show -d src/database/data-source.ts",
+      "seed:admin": "ts-node src/database/seedAdmin.ts",
+      "typeorm": "typeorm-ts-node-commonjs"
+   }
+}
